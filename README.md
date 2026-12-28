@@ -2,15 +2,17 @@
 
 # Geonode tools for the Vercel AI SDK
 
-Give your AI SDK app live web data. Geonode tools let the model search the web, turn any page into clean Markdown or HTML, map the URLs of a site, crawl it, and run long lists of URLs as background jobs.
+Give your AI SDK app live web data. Geonode tools let the model search the web, turn web pages into clean Markdown or HTML, map the URLs of a site, crawl it, and run long lists of URLs as background jobs.
 
 Guide: [docs.geonode.com, Vercel AI SDK](https://docs.geonode.com/docs/scraper-api/guides/sdks/vercel-ai-sdk)
 
 ## Install
 
 ```bash
-npm install @geonode_scraper/ai-sdk ai
+npm install @geonode_scraper/ai-sdk @ai-sdk/mcp ai
 ```
+
+The example below also uses `@ai-sdk/openai`; any AI SDK model provider works.
 
 Get an API key in the [Geonode dashboard](https://app.geonode.com) and set it in your environment:
 

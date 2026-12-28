@@ -35,10 +35,17 @@ export async function geonodeTools(options: GeonodeToolsOptions = {}): Promise<G
     );
   }
 
+  const url = options.url ?? GEONODE_MCP_URL;
+  // The key travels in a header, so refuse plain http except for local testing.
+  const { protocol, hostname } = new URL(url);
+  if (protocol !== "https:" && hostname !== "localhost" && hostname !== "127.0.0.1") {
+    throw new Error(`Geonode server URL must use https: ${url}`);
+  }
+
   const client = await createMCPClient({
     transport: {
       type: "http",
-      url: options.url ?? GEONODE_MCP_URL,
+      url,
       headers: { "X-Api-Key": apiKey },
     },
   });
@@ -51,7 +58,8 @@ export async function geonodeTools(options: GeonodeToolsOptions = {}): Promise<G
       close: () => client.close(),
     };
   } catch (error) {
-    await client.close();
+    // Keep the original error if closing fails too.
+    await client.close().catch(() => {});
     throw error;
   }
 }
