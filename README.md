@@ -55,7 +55,7 @@ The result also has `instructions`: Geonode's own guidance on which tool fits wh
 
 ## Errors
 
-A missing key throws when you call `geonodeTools()`. A wrong key, a blocked URL or an empty balance comes back to the model as a tool error with a code such as `UNAUTHORIZED` or `VALIDATION_ERROR`. Models do not always pass these errors on to the user, so check `toolResults` in the steps if an answer looks wrong.
+A missing or wrong key throws when you call `geonodeTools()`. A blocked URL or an empty balance comes back to the model as a tool error with a code such as `VALIDATION_ERROR`. Models do not always pass these errors on to the user, so check `toolResults` in the steps if an answer looks wrong.
 
 ## Links
 

@@ -26,6 +26,21 @@ function readEnvKey(): string | undefined {
   return typeof process === "undefined" ? undefined : process.env.GEONODE_API_KEY;
 }
 
+/** Rejects a wrong key up front. statistics only reads usage, so it costs nothing. */
+async function checkKey(client: MCPClient): Promise<void> {
+  let result: Awaited<ReturnType<MCPClient["callTool"]>>;
+  try {
+    result = await client.callTool({ name: "statistics", arguments: {} });
+  } catch {
+    return;
+  }
+  const text = JSON.stringify(result.content ?? "");
+  // Only a rejected key stops here: other errors (a key without usage access, an outage) are left to the tools.
+  if (result.isError && text.includes("UNAUTHORIZED")) {
+    throw new Error("Geonode rejected the API key. Check GEONODE_API_KEY or get a key at https://app.geonode.com");
+  }
+}
+
 /** Connects to Geonode and returns its tools for the AI SDK. */
 export async function geonodeTools(options: GeonodeToolsOptions = {}): Promise<GeonodeTools> {
   const apiKey = options.apiKey ?? readEnvKey();
@@ -51,7 +66,7 @@ export async function geonodeTools(options: GeonodeToolsOptions = {}): Promise<G
   });
 
   try {
-    const tools = await client.tools();
+    const [tools] = await Promise.all([client.tools(), checkKey(client)]);
     return {
       tools,
       instructions: client.instructions,

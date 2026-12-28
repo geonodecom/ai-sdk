@@ -31,16 +31,6 @@ test("loads tools and extracts a page", { skip: !key && "GEONODE_API_KEY not set
   }
 });
 
-test("a wrong key comes back as a tool error", { skip: !key && "GEONODE_API_KEY not set" }, async () => {
-  const geonode = await geonodeTools({ apiKey: "wrong-key" });
-  try {
-    const result = await geonode.tools.extract.execute(
-      { extract_request: { url: "https://example.com" } },
-      ctx,
-    );
-    assert.equal(result.isError, true);
-    assert.match(JSON.stringify(result.content), /UNAUTHORIZED/);
-  } finally {
-    await geonode.close();
-  }
+test("a wrong key is rejected when connecting", { skip: !key && "GEONODE_API_KEY not set" }, async () => {
+  await assert.rejects(geonodeTools({ apiKey: "wrong-key" }), /Geonode rejected the API key/);
 });
