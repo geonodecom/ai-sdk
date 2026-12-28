@@ -29,7 +29,7 @@ const geonode = await geonodeTools();
 
 try {
   const { text } = await generateText({
-    model: openai("gpt-5-mini"),
+    model: openai("gpt-6-luna"),
     tools: geonode.tools,
     stopWhen: isStepCount(5),
     prompt: "What is the latest Python release on python.org? Answer with the version only.",
