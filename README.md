@@ -4,7 +4,7 @@
 
 Give your AI SDK app live web data. Geonode tools let the model search the web, turn web pages into clean Markdown or HTML, map the URLs of a site, crawl it, and run long lists of URLs as background jobs.
 
-Guide: [docs.geonode.com, Vercel AI SDK](https://docs.geonode.com/docs/scraper-api/guides/sdks/vercel-ai-sdk)
+[Try Geonode for free](https://geonode.com) · [Vercel AI SDK guide](https://docs.geonode.com/docs/scraper-api/guides/sdks/vercel-ai-sdk)
 
 ## Install
 
@@ -61,7 +61,7 @@ A missing or wrong key throws when you call `geonodeTools()`. A blocked URL or a
 
 - [Guide](https://docs.geonode.com/docs/scraper-api/guides/sdks/vercel-ai-sdk)
 - [Geonode](https://geonode.com/integrations/vercel-ai-sdk)
-- [Pricing](https://geonode.com/pricing)
+- [Pricing](https://geonode.com/pricing/scraper-api)
 
 ## License
 
