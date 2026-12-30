@@ -69,4 +69,7 @@ jobs:
       - run: npm install -g npm@^11.5.1
       - run: npm ci
       - run: npm run build
+      # The first version uses a one-time NPM_TOKEN secret: npm can add a trusted publisher only to an existing package.
       - run: npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
