@@ -1,0 +1,72 @@
+name: Publish
+
+# Manual only. npm accepts the upload once this repository is the package's
+# trusted publisher (workflow publish.yml, environment npm).
+on:
+  workflow_dispatch:
+    inputs:
+      publish_target:
+        description: Where to publish after validation
+        required: true
+        default: none
+        type: choice
+        options:
+          - none
+          - npm
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  validate-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Check version, release notes and repository URL
+        run: |
+          node <<'NODE'
+          const fs = require("fs")
+          const pkg = JSON.parse(fs.readFileSync("package.json", "utf8"))
+          const changelog = fs.readFileSync("CHANGELOG.md", "utf8")
+          const escaped = pkg.version.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
+          if (!new RegExp(`^## \\[${escaped}\\]`, "m").test(changelog)) {
+            throw new Error(`CHANGELOG.md needs a heading for ${pkg.version}`)
+          }
+          // npm trusted publishing only accepts uploads from the repository named here.
+          if (pkg.repository?.url !== "https://github.com/geonodecom/ai-sdk.git") {
+            throw new Error("package.json repository.url must be https://github.com/geonodecom/ai-sdk.git")
+          }
+          NODE
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm pack --dry-run
+
+  npm-publish:
+    runs-on: ubuntu-latest
+    needs: validate-build
+    if: inputs.publish_target == 'npm'
+    permissions:
+      contents: read
+      id-token: write
+    environment:
+      name: npm
+      url: https://www.npmjs.com/package/@geonode_scraper/ai-sdk
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          registry-url: https://registry.npmjs.org
+      # Trusted publishing needs npm 11.5.1 or newer.
+      - run: npm install -g npm@^11.5.1
+      - run: npm ci
+      - run: npm run build
+      - run: npm publish --provenance --access public

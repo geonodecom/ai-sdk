@@ -1,0 +1,69 @@
+{
+  "name": "@geonode_scraper/ai-sdk",
+  "version": "0.1.0",
+  "description": "Geonode web data tools for the Vercel AI SDK: search the web, extract web pages, map and crawl sites from generateText, streamText and agents.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/geonodecom/ai-sdk.git"
+  },
+  "homepage": "https://geonode.com/integrations/vercel-ai-sdk",
+  "bugs": {
+    "url": "https://github.com/geonodecom/ai-sdk/issues"
+  },
+  "author": {
+    "name": "Geonode",
+    "email": "support@geonode.com"
+  },
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "sideEffects": false,
+  "keywords": [
+    "ai",
+    "ai-sdk",
+    "vercel",
+    "tools",
+    "web-scraping",
+    "web-search",
+    "mcp",
+    "geonode"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node --test test/geonode-tools.test.mjs",
+    "prepack": "npm run build"
+  },
+  "peerDependencies": {
+    "@ai-sdk/mcp": "^2.0.122",
+    "ai": "^7.1.19"
+  },
+  "devDependencies": {
+    "@ai-sdk/mcp": "^2.0.122",
+    "@types/node": "^24",
+    "ai": "^7.1.21",
+    "typescript": "^5.9.3",
+    "zod": "^4"
+  }
+}
